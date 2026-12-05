@@ -1,0 +1,200 @@
+title: "GoG - Year 2 Book 3 — Lessons 32–41 Review"
+teams:
+  - "Team 1"
+  - "Team 2"
+  - "Team 3"
+categories:
+  - name: "Esther"
+    clues:
+      - points: 100
+        answer: "Esther's uncle who helped save the king from a plot"
+        question: "Who is Mordecai?"
+      - points: 200
+        answer: "A man that hated Mordecai and God's people"
+        question: "Who is Haman?"
+      - points: 300
+        answer: "The thing Haman built to execute Mordecai (that didn't work out for him)"
+        question: "What is a gallows (a pole to hang someone from)?"
+      - points: 400
+        answer: "The king who married Esther"
+        question: "Who is Ahasuerus (also known as Xerxes)?"
+      - points: 500
+        answer: "The holiday when God's people remember his deliverance from Haman's plot"
+        question: "What is Purim?"
+        verse_lookup: true
+
+  - name: "The King's Dream"
+    clues:
+      - points: 100
+        answer: "The king who had a troubling dream that none of his wise men could reveal"
+        question: "Who is Nebuchadnezzar?"
+      - points: 200
+        answer: "The number of the king's magicians who could tell him the dream and its meaning"
+        question: "What is zero?"
+      - points: 300
+        answer: "One of the substances the statue in the dream was made of"
+        question: "What is gold (also silver, bronze, iron, or clay)?"
+        verse_lookup: true
+      - points: 400
+        answer: "The king's response toward Daniel (and God) after he told the dream's meaning"
+        question: "What is honor (or worship)?"
+      - points: 500
+        answer: "The attribute of God that lets Him know all things, including people's dreams"
+        question: "What is omniscience?"
+
+  - name: "Daniel's Friends"
+    clues:
+      - points: 100
+        answer: "The thing Daniel's friends refused to worship instead of God"
+        question: "What is a golden statue (or idol)?"
+      - points: 200
+        answer: "The penalty for refusing to worship the king's idol"
+        question: "What is the fiery furnace?"
+      - points: 300
+        answer: "The number of people the king saw walking in the fire"
+        question: "What is four?"
+      - points: 400
+        answer: "The attribute of God that gives Him power over everything, including idols"
+        question: "What is omnipotence?"
+      - points: 500
+        answer: "The original Hebrew name of one of Daniel's three friends"
+        question: "What is Hananiah (also Mishael or Azariah)?"
+        verse_lookup: true
+
+  - name: "The King Is Humbled"
+    clues:
+      - points: 100
+        answer: "The king who had a terrifying dream about a great tree being cut down"
+        question: "Who is Nebuchadnezzar?"
+      - points: 200
+        answer: "The number of periods of time God would make the king live like a beast"
+        question: "What is seven?"
+      - points: 300
+        answer: "The One who rules the kingdom of men and gives it to whom He will"
+        question: "Who is God (specifically the Most High)?"
+        verse_lookup: true
+      - points: 400
+        answer: "The thing that grew large (before being cut back) in the king's dream"
+        question: "What is a tree?"
+      - points: 500
+        answer: "The attribute of God that means He is in control of everything"
+        question: "What is sovereignty?"
+
+  - name: "Writing on the Wall"
+    clues:
+      - points: 100
+        answer: "The shape of what was visibly writing on the palace wall"
+        question: "What is a hand?"
+        verse_lookup: true
+      - points: 200
+        answer: "The holy objects the king used at his feast that mocked God"
+        question: "What are the vessels (cups) from God's temple?"
+      - points: 300
+        answer: "The king who was judged by the writing on the wall"
+        question: "Who is Belshazzar?"
+      - points: 400
+        answer: "The Mede king who took over the kingdom after Belshazzar"
+        question: "Who is Darius?"
+      - points: 500
+        answer: "The word for resistance and disobedience to God — what Belshazzar showed"
+        question: "What is rebellion?"
+
+  - name: "The Lions' Den"
+    clues:
+      - points: 100
+        answer: "The activity of Daniel that the jealous officials got the king to ban"
+        question: "What is praying (to God)?"
+      - points: 200
+        answer: "The punishment for anyone who disobeyed the officials' new law"
+        question: "What is being thrown into the lions' den?"
+      - points: 300
+        answer: "The personal quality Daniel showed by praying consistently despite the law"
+        question: "What is faithfulness?"
+      - points: 400
+        answer: "What God sent to stop Daniel from being eaten by the lions"
+        question: "What is an angel?"
+      - points: 500
+        answer: "The city Daniel prayed toward through his window three times a day"
+        question: "What is Jerusalem?"
+        verse_lookup: true
+
+  - name: "Temple Restored"
+    clues:
+      - points: 100
+        answer: "The Persian emperor God used to allow His people to return and rebuild the temple"
+        question: "Who is Cyrus?"
+        verse_lookup: true
+      - points: 200
+        answer: "The structure rebuilt first (before the whole temple) to restore proper worship"
+        question: "What is the altar?"
+      - points: 300
+        answer: "The approximate number of years between Daniel's exile and the altar being rebuilt"
+        question: "What is 70 years?"
+      - points: 400
+        answer: "The attribute of God that shows His control over kings and world events"
+        question: "What is sovereignty?"
+      - points: 500
+        answer: "The enemy people group that strongly opposed the rebuilding of the temple"
+        question: "Who are the Samaritans?"
+
+  - name: "Israel Repents"
+    clues:
+      - points: 100
+        answer: "The man God raised up to lead the operation and teaching of the rebuilt temple"
+        question: "Who is Ezra?"
+        verse_lookup: true
+      - points: 200
+        answer: "The special tribe from which God provided people to serve in the temple"
+        question: "What is the tribe of Levi?"
+      - points: 300
+        answer: "The emperor God prompted to give Ezra everything he needed for the journey"
+        question: "Who is Artaxerxes?"
+      - points: 400
+        answer: "The attribute of God He uses to provide exactly what His people need"
+        question: "What is providence?"
+      - points: 500
+        answer: "The sin that showed Israel's unfaithfulness that Ezra helped them correct"
+        question: "What is marrying foreign (pagan) wives?"
+
+  - name: "Wall Rebuild"
+    clues:
+      - points: 100
+        answer: "The important part of Jerusalem that was still in ruins after the temple was rebuilt"
+        question: "What is the wall?"
+      - points: 200
+        answer: "The man God raised up and burdened with rebuilding Jerusalem's wall"
+        question: "Who is Nehemiah?"
+      - points: 300
+        answer: "The highly trusted job Nehemiah performed for the Persian emperor"
+        question: "What is cupbearer?"
+      - points: 400
+        answer: "The unlawful payment that rich Jewish leaders were using to oppress the poor"
+        question: "What is interest (or usury)?"
+      - points: 500
+        answer: "One of the non-Jewish leaders who opposed and mocked the wall rebuild"
+        question: "Who is Sanballat (also Tobiah)?"
+        verse_lookup: true
+
+  - name: "Israel Refuses God"
+    clues:
+      - points: 100
+        answer: "The document Ezra and his helpers read aloud to all the returned people"
+        question: "What is God's Law (the Book of the Law)?"
+      - points: 200
+        answer: "The reaction the people had when they heard and understood God's Law"
+        question: "What is weeping (or crying, sorrow)?"
+      - points: 300
+        answer: "The type of solemn agreement the people renewed with God after Ezra's teaching"
+        question: "What is a covenant?"
+        verse_lookup: true
+      - points: 400
+        answer: "The attribute of God that requires perfect sinlessness in Him and in His people"
+        question: "What is holiness?"
+      - points: 500
+        answer: "The sad thing the people returned to at the very end of Nehemiah"
+        question: "What is their sin (disobedience, rebellion)?"
+
+final_challenge:
+  category: "Final Challenge"
+  answer: "The big problem every person has that Jesus was born without"
+  question: "What is sin?"
