@@ -106,19 +106,18 @@ categories:
         answer: "The important part of Jerusalem that was still in ruins after the temple was rebuilt"
         question: "What is the wall?"
       - points: 200
+        answer: "The reaction the people had when they heard and understood God's Law"
+        question: "What is weeping (or crying, sorrow)?"
+      - points: 300
         answer: "The highly trusted job Nehemiah held for the Persian emperor"
         question: "What is cupbearer?"
-      - points: 300
+      - points: 400
         answer: "The solemn agreement the people renewed with God after hearing His Law read"
         question: "What is a covenant?"
         verse_lookup: true
-      - points: 400
+      - points: 500
         answer: "The attribute of God that requires perfect sinlessness in Him and His people"
         question: "What is holiness?"
-      - points: 500
-        answer: "One of the non-Jewish leaders who opposed and mocked the wall rebuild"
-        question: "Who is Sanballat (also Tobiah)?"
-        verse_lookup: true
 
 final_challenge:
   category: "Final Challenge"
