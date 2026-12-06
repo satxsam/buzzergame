@@ -1871,3 +1871,49 @@ html, body {
   #final-challenge-row { gap: 4px; }
   #final-challenge-btn, #edit-game-btn { padding: 3px 10px; font-size: 11px; border-radius: 5px; }
 }
+
+/* ── PRESENTER MODE ───────────────────────────────────────── */
+#private-response {
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 2px dashed rgba(240,192,64,0.55);
+  border-radius: 8px;
+  color: var(--gold);
+  font-size: clamp(14px, 1.6vw, 22px);
+  text-align: center;
+  background: rgba(0,0,0,0.25);
+}
+
+#display-waiting {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: clamp(18px, 2.4vw, 32px);
+  color: rgba(255,255,255,0.8);
+  background: #060c3a;
+}
+
+body.display-mode {
+  cursor: none;
+}
+body.display-mode #title-buttons,
+body.display-mode #final-challenge-row,
+body.display-mode #return-btn,
+body.display-mode #show-question-btn,
+body.display-mode #private-response,
+body.display-mode #buzzer-controls,
+body.display-mode #timer-btn,
+body.display-mode #action-buttons,
+body.display-mode #verse-panel,
+body.display-mode #gameover-play-again {
+  display: none !important;
+}
+body.display-mode #game-board,
+body.display-mode #scoreboard {
+  pointer-events: none;
+}

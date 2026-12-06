@@ -78,6 +78,9 @@ const DEFAULT_GAME = {
   }
 };
 
+// Presenter mode: a second window (?display) mirrors what the class should see
+const DISPLAY_MODE = new URLSearchParams(location.search).has('display');
+
 // ── STATE ──────────────────────────────────────────────────
 const state = {
   game: null,
@@ -102,6 +105,8 @@ const state = {
   displayedBuzzOrder: [],    // resolved buzz order (team indices) after window
   currentBuzzerPos: 0,       // which position in displayedBuzzOrder is "active"
   displayDelayTimer: null,
+  shownBuzzOrder: [],        // buzz order as actually shown on screen (after displayDelay)
+  shownBuzzPos: 0,
   questionRevealed: false,
 
   // Reference doc for current game (relative path under games/)
@@ -110,6 +115,7 @@ const state = {
   // Timer
   timerRunning: false,
   timerStart: null,
+  timerStartEpoch: null,     // Date.now() at start, so another window can run the same countdown
   timerDuration: 15,         // seconds
   timerInterval: null,
   timerExpired: false,
@@ -489,8 +495,13 @@ function getSettingsInputs() {
 
 // ── INIT ───────────────────────────────────────────────────
 function init() {
+  if (DISPLAY_MODE) {
+    initDisplay();
+    return;
+  }
   loadInitialGame();
   bindEvents();
+  initPresenter();
 }
 
 const STORAGE_KEY = 'ssreview.defaultGame';
@@ -677,6 +688,7 @@ function undoScores() {
 }
 
 function editScore(teamIdx) {
+  if (DISPLAY_MODE) return;
   const el = document.getElementById(`team-points-${teamIdx}`);
   if (!el || el.querySelector('input')) return; // already editing
 
@@ -721,6 +733,7 @@ function updateScoreboard() {
 }
 
 function popScore(teamIdx) {
+  broadcastEvent({ type: 'pop', teamIdx });
   const el = document.getElementById(`team-points-${teamIdx}`);
   if (!el) return;
   el.classList.remove('pop');
@@ -729,7 +742,8 @@ function popScore(teamIdx) {
   el.addEventListener('animationend', () => el.classList.remove('pop'), { once: true });
 }
 
-function launchConfetti() {
+function launchConfetti(sync = true) {
+  if (sync) broadcastEvent({ type: 'confetti' });
   const colors = ['#f0c040','#e74c3c','#2ecc71','#9b59b6','#1abc9c','#e91e8c','#ffffff','#e67e22'];
   for (let i = 0; i < 80; i++) {
     const el = document.createElement('div');
@@ -760,6 +774,7 @@ function escHtml(s) {
 
 // ── CLUE FLOW ──────────────────────────────────────────────
 function onClueClick(catIdx, clueIdx) {
+  if (DISPLAY_MODE) return;
   if (state.usedCells[catIdx][clueIdx]) return;
 
   const cat = state.game.categories[catIdx];
@@ -799,6 +814,7 @@ function openClueScreen() {
   state.verseAwardedTeams = new Set();
   setupVersePanel(currentClue.clue.verse_lookup);
 
+  updatePrivateResponse();
   dom.clueScreen().classList.remove('hidden');
 }
 
@@ -864,6 +880,7 @@ function closeClueScreen(markUsed = true) {
   dom.verseIcon().classList.add('hidden');
   dom.clueScreen().classList.remove('final-challenge');
   dom.clueScreen().classList.add('hidden');
+  updatePrivateResponse();
   updateScoreboard();
   if (wasFinalChallenge) showGameOver();
 }
@@ -899,6 +916,7 @@ function openFinalChallenge() {
   dom.timerBtn().textContent = 'START TIMER';
   dom.buzzOrderList().innerHTML = '';
 
+  updatePrivateResponse();
   dom.clueScreen().classList.add('final-challenge');
   dom.clueScreen().classList.remove('hidden');
 }
@@ -925,7 +943,7 @@ function showGameOver() {
   });
 
   dom.gameoverScreen().classList.remove('hidden');
-  launchConfetti();
+  launchConfetti(false); // the display window runs its own confetti when it shows game over
 }
 
 function closeGameOver() {
@@ -943,6 +961,8 @@ function resetBuzzerState() {
   state.buzzedKeys = new Set();
   state.displayedBuzzOrder = [];
   state.currentBuzzerPos = 0;
+  state.shownBuzzOrder = [];
+  state.shownBuzzPos = 0;
   if (state.displayDelayTimer) {
     clearTimeout(state.displayDelayTimer);
     state.displayDelayTimer = null;
@@ -967,11 +987,14 @@ function armBuzzers() {
   state.buzzedKeys = new Set();
   state.displayedBuzzOrder = [];
   state.currentBuzzerPos = 0;
+  state.shownBuzzOrder = [];
+  state.shownBuzzPos = 0;
   dom.buzzOrderList().innerHTML = '';
   dom.openBuzzersBtn().textContent = 'CLOSE BUZZERS';
   dom.openBuzzersBtn().classList.add('armed');
   playBuzzersOpen();
   showBuzzersOpenBanner();
+  broadcastEvent({ type: 'buzzersOpen' });
   startTimer();
 }
 
@@ -982,6 +1005,7 @@ function disarmBuzzers() {
 }
 
 function flashTeamColor(teamIdx) {
+  broadcastEvent({ type: 'flash', teamIdx });
   const color = state.settings.teamColors[teamIdx] || '#ffffff';
   const el = $('buzz-flash');
   if (!el) return;
@@ -1080,6 +1104,8 @@ function weightedRandom(events) {
 function renderBuzzOrder() {
   const list = dom.buzzOrderList();
   list.innerHTML = '';
+  state.shownBuzzOrder = [...state.displayedBuzzOrder];
+  state.shownBuzzPos = state.currentBuzzerPos;
 
   state.displayedBuzzOrder.forEach((teamIdx, pos) => {
     const name = state.settings.teamNames[teamIdx];
@@ -1154,6 +1180,7 @@ function startTimer() {
 
   state.timerRunning = true;
   state.timerStart = performance.now();
+  state.timerStartEpoch = Date.now();
   state.timerExpired = false;
   dom.timerBtn().textContent = 'RESET TIMER';
 
@@ -1498,6 +1525,7 @@ function bindEvents() {
   dom.showQuestionBtn().addEventListener('click', () => {
     if (!state.currentClue) return;
     state.questionRevealed = !state.questionRevealed;
+    updatePrivateResponse();
     if (state.questionRevealed) {
       dom.questionReveal().classList.add('visible');
       dom.showQuestionBtn().textContent = 'Hide Answer';
@@ -1929,6 +1957,245 @@ function downloadYAML() {
   URL.revokeObjectURL(a.href);
 }
 
+
+// ── PRESENTER MODE ────────────────────────────────────────
+// The control window (normal page) posts snapshots of what the class should see over a
+// BroadcastChannel; the display window (?display) renders them read-only. The response
+// text is only included in a snapshot once the teacher has revealed it.
+const SYNC_CHANNEL = 'ssreview-sync';
+let syncChannel = null;
+let presenterActive = false;   // control window: a display window has said hello
+let lastSnapshotJSON = null;
+
+function getChannel() {
+  if (!syncChannel && typeof BroadcastChannel !== 'undefined') {
+    syncChannel = new BroadcastChannel(SYNC_CHANNEL);
+  }
+  return syncChannel;
+}
+
+function buildSnapshot() {
+  const g = state.game;
+  const cc = state.currentClue;
+  return {
+    board: {
+      title: g.title,
+      teams: g.teams,
+      categories: g.categories.map(c => ({
+        name: c.name,
+        clues: c.clues.map(cl => ({ points: cl.points }))
+      }))
+    },
+    teamNames: state.settings.teamNames,
+    teamColors: state.settings.teamColors,
+    timerDuration: state.settings.timerDuration,
+    scores: state.scores,
+    usedCells: state.usedCells,
+    clue: cc ? {
+      category: cc.category.name,
+      points: cc.clue.points,
+      text: cc.clue.answer,
+      isFinal: !!state.isFinalChallenge,
+      verse: !!cc.clue.verse_lookup
+    } : null,
+    response: cc && state.questionRevealed ? cc.clue.question : null,
+    buzz: { order: state.shownBuzzOrder, pos: state.shownBuzzPos },
+    timer: {
+      running: state.timerRunning,
+      startEpoch: state.timerStartEpoch,
+      expired: state.timerExpired
+    },
+    gameOver: !dom.gameoverScreen().classList.contains('hidden')
+  };
+}
+
+function broadcastSnapshot(force = false) {
+  if (DISPLAY_MODE || !presenterActive || !state.game) return;
+  const json = JSON.stringify(buildSnapshot());
+  if (!force && json === lastSnapshotJSON) return;
+  lastSnapshotJSON = json;
+  getChannel()?.postMessage({ kind: 'snapshot', json });
+}
+
+// Sends the latest snapshot first so the display has the new scores before the animation fires
+function broadcastEvent(event) {
+  if (DISPLAY_MODE || !presenterActive) return;
+  broadcastSnapshot();
+  getChannel()?.postMessage({ kind: 'event', event });
+}
+
+function updatePrivateResponse() {
+  const el = $('private-response');
+  if (!el || DISPLAY_MODE) return;
+  const cc = state.currentClue;
+  const show = presenterActive && !!cc && !state.questionRevealed;
+  el.classList.toggle('hidden', !show);
+  if (show) el.textContent = '🔒 Only you can see: ' + cc.clue.question;
+}
+
+function initPresenter() {
+  const btn = $('present-btn');
+  const ch = getChannel();
+  if (!ch) {
+    btn.classList.add('hidden');
+    return;
+  }
+  ch.onmessage = e => {
+    if (e.data?.kind === 'hello') {
+      presenterActive = true;
+      updatePrivateResponse();
+      broadcastSnapshot(true);
+    }
+  };
+  btn.addEventListener('click', () => {
+    const url = location.href.split('#')[0].split('?')[0] + '?display=1';
+    const w = window.open(url, 'ssreview-display', 'popup,width=1280,height=720');
+    if (!w) alert('Your browser blocked the display window. Allow pop-ups for this page and try again.');
+  });
+  setInterval(broadcastSnapshot, 100);
+  // If this window was reloaded while a display window was open, ask it to reconnect
+  ch.postMessage({ kind: 'ready' });
+}
+
+// ── Display window ──
+let displayBoardKey = null;
+let displayClueKey = null;
+let displayBuzzKey = null;
+let displayTimerInterval = null;
+
+function initDisplay() {
+  document.body.classList.add('display-mode');
+  document.title = 'Sunday School Review — Display';
+  const wait = document.createElement('div');
+  wait.id = 'display-waiting';
+  document.body.appendChild(wait);
+  const ch = getChannel();
+  if (!ch) {
+    wait.textContent = 'This browser does not support Presenter Mode.';
+    return;
+  }
+  wait.textContent = 'Waiting for the game window… Open the game normally and click the 📺 button to connect this display.';
+  ch.onmessage = e => {
+    const m = e.data;
+    if (m?.kind === 'snapshot') applySnapshot(JSON.parse(m.json));
+    else if (m?.kind === 'event') handleDisplayEvent(m.event);
+    else if (m?.kind === 'ready') ch.postMessage({ kind: 'hello' });
+  };
+  ch.postMessage({ kind: 'hello' });
+  setInterval(() => {
+    if ($('display-waiting')) ch.postMessage({ kind: 'hello' });
+  }, 2000);
+}
+
+function applySnapshot(s) {
+  $('display-waiting')?.remove();
+
+  state.settings.teamNames = s.teamNames;
+  state.settings.teamColors = s.teamColors;
+  state.settings.timerDuration = s.timerDuration;
+  state.scores = s.scores;
+  state.usedCells = s.usedCells;
+
+  // Board: only rebuild when the game itself changes, so cell animations don't replay
+  const boardKey = JSON.stringify([s.board, s.teamNames]);
+  if (boardKey !== displayBoardKey) {
+    displayBoardKey = boardKey;
+    state.game = s.board;
+    renderBoard();
+  } else {
+    document.querySelectorAll('.clue-cell').forEach(cell => {
+      const used = !!state.usedCells[Number(cell.dataset.cat)]?.[Number(cell.dataset.clue)];
+      cell.classList.toggle('used', used);
+    });
+    updateScoreboard();
+  }
+
+  // Clue screen
+  const cs = dom.clueScreen();
+  if (s.clue) {
+    const clueKey = JSON.stringify(s.clue);
+    if (clueKey !== displayClueKey) {
+      displayClueKey = clueKey;
+      dom.clueCategory().textContent = s.clue.category;
+      dom.cluePointsBadge().textContent =
+        `${s.clue.isFinal ? s.clue.points.toLocaleString() : s.clue.points} pts`;
+      dom.clueAnswerText().textContent = s.clue.text;
+      dom.verseIcon().classList.toggle('hidden', !s.clue.verse);
+      cs.classList.toggle('final-challenge', s.clue.isFinal);
+    }
+    const reveal = dom.questionReveal();
+    if (s.response != null) {
+      reveal.textContent = s.response;
+      reveal.classList.add('visible');
+    } else {
+      reveal.classList.remove('visible');
+    }
+    cs.classList.remove('hidden');
+  } else {
+    displayClueKey = null;
+    cs.classList.add('hidden');
+    cs.classList.remove('final-challenge');
+  }
+
+  const buzzKey = JSON.stringify(s.buzz);
+  if (buzzKey !== displayBuzzKey) {
+    displayBuzzKey = buzzKey;
+    state.displayedBuzzOrder = s.buzz.order;
+    state.currentBuzzerPos = s.buzz.pos;
+    renderBuzzOrder();
+  }
+
+  applyDisplayTimer(s.timer, s.timerDuration);
+
+  const overlayVisible = !dom.gameoverScreen().classList.contains('hidden');
+  if (s.gameOver && !overlayVisible) showGameOver();
+  else if (!s.gameOver && overlayVisible) dom.gameoverScreen().classList.add('hidden');
+}
+
+function applyDisplayTimer(t, durationSec) {
+  clearInterval(displayTimerInterval);
+  displayTimerInterval = null;
+  const count = dom.timerCount();
+  const bar = dom.timerBar();
+  const showExpired = () => {
+    count.textContent = '0s';
+    count.classList.add('expired');
+    bar.style.width = '0%';
+  };
+
+  if (t.running) {
+    const durationMs = durationSec * 1000;
+    const tick = () => {
+      const remaining = Math.max(0, durationMs - (Date.now() - t.startEpoch));
+      const pct = (remaining / durationMs) * 100;
+      count.classList.remove('expired');
+      count.textContent = Math.ceil(remaining / 1000) + 's';
+      bar.style.width = pct + '%';
+      bar.classList.toggle('low', pct < 33);
+      if (remaining <= 0) {
+        clearInterval(displayTimerInterval);
+        displayTimerInterval = null;
+        showExpired();
+      }
+    };
+    tick();
+    displayTimerInterval = setInterval(tick, 50);
+  } else if (t.expired) {
+    showExpired();
+  } else {
+    count.textContent = durationSec + 's';
+    count.classList.remove('expired');
+    bar.style.width = '100%';
+    bar.classList.remove('low');
+  }
+}
+
+function handleDisplayEvent(ev) {
+  if (ev.type === 'flash') flashTeamColor(ev.teamIdx);
+  else if (ev.type === 'pop') popScore(ev.teamIdx);
+  else if (ev.type === 'confetti') launchConfetti(false);
+  else if (ev.type === 'buzzersOpen') showBuzzersOpenBanner();
+}
 
 // ── BOOTSTRAP ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', init);
