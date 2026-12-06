@@ -26,19 +26,19 @@ categories:
   - name: "Daniel and the Kings"
     clues:
       - points: 100
-        answer: "The king who had a troubling dream that none of his wise men could interpret"
-        question: "Who is Nebuchadnezzar?"
-      - points: 200
-        answer: "The attribute of God that lets Him know all things, including people's dreams"
-        question: "What is omniscience?"
-      - points: 300
-        answer: "The One who rules the kingdom of men and gives it to whom He will"
-        question: "Who is God (specifically the Most High)?"
-        verse_lookup: true
-      - points: 400
         answer: "What appeared and wrote on the palace wall at Belshazzar's feast"
         question: "What is a human hand?"
         verse_lookup: true
+      - points: 200
+        answer: "The One who rules the kingdom of men and gives it to whom He will"
+        question: "Who is God (specifically the Most High)?"
+        verse_lookup: true
+      - points: 300
+        answer: "The king who had a troubling dream that none of his wise men could interpret"
+        question: "Who is Nebuchadnezzar?"
+      - points: 400
+        answer: "The attribute of God that lets Him know all things, including people's dreams"
+        question: "What is omniscience?"
       - points: 500
         answer: "The attribute of God that means He is in complete control — displayed to two different kings in Daniel"
         question: "What is sovereignty?"
@@ -84,27 +84,27 @@ categories:
   - name: "Return from Exile"
     clues:
       - points: 100
+        answer: "The man God raised up to lead the returned people in worship and teaching"
+        question: "Who is Ezra?"
+      - points: 200
         answer: "The Persian emperor God used to allow His people to return and rebuild the temple"
         question: "Who is Cyrus?"
         verse_lookup: true
-      - points: 200
-        answer: "The structure the returning exiles rebuilt first to restore proper worship"
-        question: "What is the altar?"
       - points: 300
-        answer: "The man God raised up to lead the returned people in worship and teaching"
-        question: "Who is Ezra?"
-      - points: 400
-        answer: "The attribute of God He uses to provide exactly what His people need"
-        question: "What is providence?"
-      - points: 500
         answer: "The sin of unfaithfulness that Ezra had to help the people correct"
         question: "What is marrying foreign (pagan) wives?"
+      - points: 400
+        answer: "The structure the returning exiles rebuilt first to restore proper worship"
+        question: "What is the altar?"
+      - points: 500
+        answer: "The attribute of God He uses to provide exactly what His people need"
+        question: "What is providence?"
 
   - name: "Nehemiah"
     clues:
       - points: 100
-        answer: "The man God raised up and burdened with leading the rebuild of Jerusalem's wall"
-        question: "Who is Nehemiah?"
+        answer: "The important part of Jerusalem that was still in ruins after the temple was rebuilt"
+        question: "What is the wall?"
       - points: 200
         answer: "The highly trusted job Nehemiah held for the Persian emperor"
         question: "What is cupbearer?"
@@ -116,8 +116,9 @@ categories:
         answer: "The attribute of God that requires perfect sinlessness in Him and His people"
         question: "What is holiness?"
       - points: 500
-        answer: "The sad thing the people returned to at the very end of Nehemiah"
-        question: "What is their sin (disobedience)?"
+        answer: "One of the non-Jewish leaders who opposed and mocked the wall rebuild"
+        question: "Who is Sanballat (also Tobiah)?"
+        verse_lookup: true
 
 final_challenge:
   category: "Final Challenge"
