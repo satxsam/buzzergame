@@ -85,7 +85,7 @@ html, body {
 
 .team-name {
   font-family: 'Nunito', sans-serif;
-  font-size: clamp(14px, 2vw, 22px);
+  font-size: clamp(14px, min(2vw, 3.2vh), 56px);
   color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -93,7 +93,7 @@ html, body {
 
 .team-points {
   font-family: 'Bangers', cursive;
-  font-size: clamp(28px, 4vw, 52px);
+  font-size: clamp(28px, min(4vw, 7.2vh), 120px);
   color: var(--white);
   letter-spacing: 1px;
   transition: transform 0.1s;
@@ -198,7 +198,7 @@ html, body {
   padding: 8px;
   color: var(--cat-color, var(--gold));
   font-family: 'Bangers', cursive;
-  font-size: clamp(18px, 2.4vw, 34px);
+  font-size: clamp(18px, min(2.4vw, 4.3vh), 90px);
   letter-spacing: 1px;
   text-transform: uppercase;
   line-height: 1.2;
@@ -221,7 +221,7 @@ html, body {
   justify-content: center;
   cursor: pointer;
   font-family: 'Bangers', cursive;
-  font-size: clamp(22px, 3.2vw, 52px);
+  font-size: clamp(22px, min(3.2vw, 6vh), 130px);
   color: var(--gold);
   text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
   transition: background 0.15s, transform 0.15s, box-shadow 0.15s, opacity 0.3s;
@@ -744,7 +744,7 @@ html, body {
   text-align: center;
   color: var(--gold);
   font-family: 'Bangers', cursive;
-  font-size: clamp(22px, 3.5vw, 48px);
+  font-size: clamp(22px, min(3.5vw, 6vh), 120px);
   letter-spacing: 5px;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 rgba(0,0,0,0.5), 0 0 20px rgba(240,192,64,0.4);
