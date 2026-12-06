@@ -1557,8 +1557,25 @@ function bindEvents() {
   document.addEventListener('keydown', onKeyDown, true);
 }
 
+// ── FULL SCREEN ────────────────────────────────────────────
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+
+// F toggles full screen unless the user is typing in a field
+function onFullscreenKey(e) {
+  if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return false;
+  e.preventDefault();
+  toggleFullscreen();
+  return true;
+}
+
 // ── KEYBOARD HANDLER ───────────────────────────────────────
 function onKeyDown(e) {
+  if (onFullscreenKey(e)) return;
   const clueOpen = !dom.clueScreen().classList.contains('hidden');
 
   // Escape — close clue screen / editor / dialogs
@@ -2066,6 +2083,8 @@ let displayTimerInterval = null;
 function initDisplay() {
   document.body.classList.add('display-mode');
   document.title = 'Sunday School Review — Display';
+  document.addEventListener('keydown', onFullscreenKey);
+  document.addEventListener('dblclick', toggleFullscreen);
   const wait = document.createElement('div');
   wait.id = 'display-waiting';
   document.body.appendChild(wait);
